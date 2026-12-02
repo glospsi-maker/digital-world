@@ -2,6 +2,7 @@ import { GraduationCap, Trophy } from 'lucide-react'
 import { CreateGameButton } from '@/components/create-game-button'
 import { JoinForm } from '@/components/join-form'
 import { normalizeCode } from '@/lib/game'
+import { TOTAL_QUESTIONS } from '@/lib/questions'
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ code?: string }> }) {
   const { code } = await searchParams
@@ -48,7 +49,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
             <li>· Μοναδικός 6ψήφιος κωδικός</li>
             <li>· Ζωντανή κατάταξη μαθητών</li>
-            <li>· 8 ερωτήσεις από τη θεωρία</li>
+            <li>· {TOTAL_QUESTIONS} ερωτήσεις από τη θεωρία</li>
           </ul>
           <div className="mt-auto">
             <CreateGameButton />

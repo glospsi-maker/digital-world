@@ -153,6 +153,33 @@
   }
 }
 
+:root.dark {
+  color-scheme: dark;
+  --background: #0b0f14;
+  --foreground: #e6edf3;
+  --card: #121821;
+  --card-foreground: #e6edf3;
+  --popover: #121821;
+  --popover-foreground: #e6edf3;
+  --primary: #a3e635;
+  --primary-foreground: #0b0f14;
+  --secondary: #1a2330;
+  --secondary-foreground: #e6edf3;
+  --muted: #1a2330;
+  --muted-foreground: #8b98a5;
+  --accent: #38bdf8;
+  --accent-foreground: #0b0f14;
+  --destructive: #f87171;
+  --border: #233040;
+  --input: #233040;
+  --ring: #a3e635;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

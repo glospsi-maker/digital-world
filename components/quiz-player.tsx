@@ -2,12 +2,12 @@
 
 import { useState, useTransition } from 'react'
 import { useSWRConfig } from 'swr'
-import { ArrowRight, Check, Flame, PartyPopper, X } from 'lucide-react'
+import { ArrowRight, BookOpen, Check, Flame, PartyPopper, X } from 'lucide-react'
 import { submitAnswer } from '@/app/actions/game'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
-type PublicQuestion = { q: string; o: string[] }
+type PublicQuestion = { t: { title: string; points: string[] }; q: string; o: string[] }
 
 type Feedback = { selected: number; correctIndex: number; isCorrect: boolean; explanation: string; points: number }
 
@@ -102,6 +102,21 @@ export function QuizPlayer({
             <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
               Ερώτηση {current + 1} / {questions.length}
             </p>
+            <aside
+              aria-labelledby="theory-title"
+              className="flex flex-col gap-3 rounded-lg border border-accent/40 bg-accent/10 p-4"
+            >
+              <h3 id="theory-title" className="flex items-center gap-2 text-sm font-semibold text-accent">
+                <BookOpen className="size-4" aria-hidden="true" />
+                Θεωρία: {question.t.title}
+              </h3>
+              <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm leading-relaxed text-foreground/90">
+                {question.t.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </aside>
+
             <h2 id="question-title" className="text-pretty text-xl font-semibold md:text-2xl">
               {question.q}
             </h2>

@@ -1,11 +1,14 @@
 import 'server-only'
 
-export type Theory = { title: string; points: string[] }
+export type Illustration = { src: string; alt: string }
+
+export type Theory = { title: string; points: string[]; image: Illustration }
 
 type Question = { t: Theory; q: string; o: string[]; a: number; e: string }
 
 const ANALOG_DIGITAL: Theory = {
   title: 'Αναλογικά και ψηφιακά μεγέθη',
+  image: { src: '/images/theory/analog-digital.png', alt: 'Ένα συνεχές κύμα (αναλογικό) δίπλα στο ίδιο κύμα σε μορφή σκαλοπατιών (ψηφιακό).' },
   points: [
     'Αναλογικά λέγονται τα μεγέθη που μεταβάλλονται συνεχώς και μπορούν να πάρουν άπειρες ενδιάμεσες τιμές (π.χ. το ύψος του νερού σε μια δεξαμενή, η ένταση του φωτός, το βάρος ενός σώματος).',
     'Ψηφιακά λέγονται τα μεγέθη που παίρνουν συγκεκριμένες, διακριτές τιμές που μπορούμε να μετρήσουμε (π.χ. τα αυτοκίνητα σε ένα πάρκινγκ, τα κουμπιά ενός τηλεχειριστηρίου, η ένδειξη μιας ψηφιακής ζυγαριάς).',
@@ -14,6 +17,7 @@ const ANALOG_DIGITAL: Theory = {
 
 const BIT_BYTE: Theory = {
   title: 'Bit και Byte',
+  image: { src: '/images/theory/bit-byte.png', alt: 'Οκτώ κουτάκια, άλλα αναμμένα (1) και άλλα σβηστά (0), που μαζί σχηματίζουν 1 Byte.' },
   points: [
     'Ο υπολογιστής αναπαριστά όλα τα δεδομένα με το δυαδικό σύστημα, δηλαδή μόνο με τα ψηφία 0 και 1.',
     'Το bit (Binary Digit) είναι η μικρότερη μονάδα πληροφορίας και παίρνει την τιμή 0 ή 1.',
@@ -24,6 +28,7 @@ const BIT_BYTE: Theory = {
 
 const UNITS: Theory = {
   title: 'Μονάδες μέτρησης χωρητικότητας',
+  image: { src: '/images/theory/units.png', alt: 'Κουτιά αποθήκευσης που μεγαλώνουν διαδοχικά, όπως οι μονάδες KB, MB, GB, TB.' },
   points: [
     '1 Byte = 8 bits',
     '1 KB (Kilobyte) = 2¹⁰ = 1.024 Bytes',
@@ -36,6 +41,7 @@ const UNITS: Theory = {
 
 const DIGITIZATION: Theory = {
   title: 'Ψηφιοποίηση',
+  image: { src: '/images/theory/digitization.png', alt: 'Ο ήχος από ένα μικρόφωνο περνά από μετατροπέα και γίνεται ροή ψηφιακών δεδομένων.' },
   points: [
     'Ο υπολογιστής μπορεί να επεξεργαστεί και να αποθηκεύσει μόνο ψηφιακά δεδομένα (ακολουθίες από 0 και 1).',
     'Η διαδικασία μετατροπής ενός αναλογικού σήματος (π.χ. ήχου, εικόνας) σε ακολουθία από 0 και 1 ονομάζεται ψηφιοποίηση.',
@@ -44,6 +50,7 @@ const DIGITIZATION: Theory = {
 
 const PIXELS: Theory = {
   title: 'Pixel και ανάλυση εικόνας',
+  image: { src: '/images/theory/pixels.png', alt: 'Μεγεθυντικός φακός πάνω σε μια εικόνα που αποκαλύπτει τα τετράγωνα pixels της.' },
   points: [
     'Μια ψηφιακή εικόνα αποτελείται από μικροσκοπικές κουκκίδες, τα pixels (εικονοστοιχεία). Κάθε pixel έχει ένα συγκεκριμένο χρώμα.',
     'Η ανάλυση δίνεται ως πλάτος × ύψος σε pixels (π.χ. 1920 × 1080).',
@@ -54,6 +61,7 @@ const PIXELS: Theory = {
 
 const COLOR_DEPTH: Theory = {
   title: 'Βάθος χρώματος',
+  image: { src: '/images/theory/color-depth.png', alt: 'Η ίδια εικόνα σε ασπρόμαυρο (1 bit), σε κλίμακα του γκρι (8 bits) και σε πλήρες χρώμα (24 bits).' },
   points: [
     'Βάθος χρώματος είναι ο αριθμός των bits που χρησιμοποιούνται για το χρώμα κάθε pixel.',
     'Πλήθος χρωμάτων = 2^(βάθος χρώματος).',
@@ -65,6 +73,7 @@ const COLOR_DEPTH: Theory = {
 
 const IMAGE_SIZE: Theory = {
   title: 'Υπολογισμός μεγέθους εικόνας',
+  image: { src: '/images/theory/image-size.png', alt: 'Πλέγμα pixels με πλάτος και ύψος, δίπλα σε αρχεία που μεγαλώνουν σε μέγεθος.' },
   points: [
     'Μέγεθος (σε bits) = πλάτος × ύψος × βάθος χρώματος.',
     'Για να βρούμε το μέγεθος σε Bytes διαιρούμε τα bits με 8.',
@@ -100,10 +109,27 @@ export const QUESTIONS: Question[] = [
 
 export const TOTAL_QUESTIONS = QUESTIONS.length
 
-export type PublicQuestion = { t: Theory; q: string; o: string[] }
+const IMG = {
+  thermometer: { src: '/images/questions/thermometer.png', alt: 'Θερμόμετρο υγρού και αναλογικό ρολόι.' },
+  clock: { src: '/images/questions/digital-clock.png', alt: 'Ψηφιακό ξυπνητήρι με φωτεινή οθόνη.' },
+  chip: { src: '/images/questions/binary-chip.png', alt: 'Επεξεργαστής με διακόπτες αναμμένους (1) και σβηστούς (0).' },
+  storage: { src: '/images/questions/storage.png', alt: 'Στικάκι USB, κάρτα μνήμης και εξωτερικός σκληρός δίσκος.' },
+  monitor: { src: '/images/questions/pixel-monitor.png', alt: 'Οθόνη υπολογιστή που δείχνει μια εικόνα με εμφανή pixels.' },
+  rgb: { src: '/images/questions/rgb-palette.png', alt: 'Κόκκινο, πράσινο και μπλε φως που αναμειγνύονται.' },
+  photo: { src: '/images/questions/photo-file.png', alt: 'Αρχείο φωτογραφίας πάνω σε ζυγαριά.' },
+  mic: { src: '/images/questions/microphone.png', alt: 'Μικρόφωνο συνδεδεμένο με φορητό υπολογιστή.' },
+} satisfies Record<string, Illustration>
+
+const QUESTION_IMAGES: Illustration[] = [
+  IMG.thermometer, IMG.chip, IMG.chip, IMG.storage, IMG.monitor, IMG.rgb, IMG.photo, IMG.monitor,
+  IMG.clock, IMG.mic, IMG.chip, IMG.chip, IMG.storage, IMG.storage, IMG.storage, IMG.monitor,
+  IMG.rgb, IMG.rgb, IMG.rgb, IMG.photo, IMG.photo, IMG.photo,
+]
+
+export type PublicQuestion = { t: Theory; q: string; o: string[]; img: Illustration }
 
 export function getPublicQuestions(): PublicQuestion[] {
-  return QUESTIONS.map(({ t, q, o }) => ({ t, q, o }))
+  return QUESTIONS.map(({ t, q, o }, i) => ({ t, q, o, img: QUESTION_IMAGES[i] ?? t.image }))
 }
 
 export const BASE_POINTS = 100

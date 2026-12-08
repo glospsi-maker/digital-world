@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useState, useTransition } from 'react'
 import { useSWRConfig } from 'swr'
 import { ArrowRight, BookOpen, Check, Flame, PartyPopper, X } from 'lucide-react'
@@ -7,7 +8,8 @@ import { submitAnswer } from '@/app/actions/game'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
-type PublicQuestion = { t: { title: string; points: string[] }; q: string; o: string[] }
+type Illustration = { src: string; alt: string }
+type PublicQuestion = { t: { title: string; points: string[]; image: Illustration }; q: string; o: string[]; img: Illustration }
 
 type Feedback = { selected: number; correctIndex: number; isCorrect: boolean; explanation: string; points: number }
 
@@ -110,16 +112,37 @@ export function QuizPlayer({
                 <BookOpen className="size-4" aria-hidden="true" />
                 Θεωρία: {question.t.title}
               </h3>
-              <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm leading-relaxed text-foreground/90">
-                {question.t.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
+              <div className="flex flex-col gap-4 md:flex-row md:items-start">
+                <ul className="flex flex-1 list-disc flex-col gap-1.5 pl-5 text-sm leading-relaxed text-foreground/90">
+                  {question.t.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+                <figure className="flex flex-col gap-1.5 md:w-64 md:shrink-0">
+                  <Image
+                    src={question.t.image.src}
+                    alt={question.t.image.alt}
+                    width={512}
+                    height={288}
+                    className="aspect-video w-full rounded-md border border-accent/30 object-cover"
+                  />
+                  <figcaption className="text-xs leading-relaxed text-muted-foreground">{question.t.image.alt}</figcaption>
+                </figure>
+              </div>
             </aside>
 
-            <h2 id="question-title" className="text-pretty text-xl font-semibold md:text-2xl">
-              {question.q}
-            </h2>
+            <div className="flex items-center gap-4">
+              <Image
+                src={question.img.src}
+                alt={question.img.alt}
+                width={160}
+                height={160}
+                className="size-20 shrink-0 rounded-lg border object-cover md:size-24"
+              />
+              <h2 id="question-title" className="text-pretty text-xl font-semibold md:text-2xl">
+                {question.q}
+              </h2>
+            </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
               {question.o.map((opt, i) => {

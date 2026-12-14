@@ -1,17 +1,14 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 
-const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
-const geistMono = Geist_Mono({
-  subsets: ['latin'],
-  variable: '--font-geist-mono',
-})
+const inter = Inter({ subsets: ['latin', 'greek'], variable: '--font-inter' })
+const jetbrains = JetBrains_Mono({ subsets: ['latin', 'greek'], variable: '--font-jetbrains' })
 
 export const metadata: Metadata = {
-  title: 'Digital World',
-  description: 'Digital World — built with Next.js.',
+  title: 'Ψηφιακός Κόσμος — Παιχνίδι Γνώσεων',
+  description: 'Ο εκπαιδευτικός δημιουργεί παιχνίδι με κωδικό, οι μαθητές συμμετέχουν και συλλέγουν πόντους σε ζωντανή κατάταξη.',
   generator: 'v0.app',
   icons: {
     icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
@@ -19,11 +16,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
-  ],
+  colorScheme: 'dark',
+  themeColor: '#0b0f14',
 }
 
 export default function RootLayout({
@@ -32,11 +26,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} bg-background`}
-    >
-      <body className="font-sans antialiased">
+    <html lang="el" className={`dark ${inter.variable} ${jetbrains.variable} bg-background`}>
+      <body className="min-h-dvh font-sans antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

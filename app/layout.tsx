@@ -11,12 +11,7 @@ export const metadata: Metadata = {
   description: 'Ο εκπαιδευτικός δημιουργεί παιχνίδι με κωδικό, οι μαθητές συμμετέχουν και συλλέγουν πόντους σε ζωντανή κατάταξη.',
   generator: 'v0.app',
   icons: {
-    icon: [
-      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
-      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
-    ],
-    apple: '/apple-icon.png',
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
   },
 }
 
@@ -31,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="el" className={`dark ${inter.variable} ${jetbrains.variable}`}>
+    <html lang="el" className={`dark ${inter.variable} ${jetbrains.variable} bg-background`}>
       <body className="min-h-dvh font-sans antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
